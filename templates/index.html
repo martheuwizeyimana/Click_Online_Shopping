@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Click Ltd Online Shopping</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Click Ltd Online Shopping</h1>
+
+        <p>Search for your favourite products online.</p>
+
+        <form method="POST" action="/">
+
+            <input
+                type="text"
+                name="product"
+                placeholder="Enter product name..."
+                value="{{ search_query }}"
+                required
+            >
+
+            <button type="submit">Search Product</button>
+
+        </form>
+
+        {% if search_query %}
+
+            <h2>Search results for: {{ search_query }}</h2>
+
+            {% if products %}
+
+                {% for product in products %}
+
+                    <div class="product">
+
+                        <h3>{{ product.Product_Name }}</h3>
+
+                        <img
+                            src="{{ url_for('product_picture', filename=product.Product_picture_name) }}"
+                            alt="{{ product.Product_Name }}"
+                            width="250"
+                        >
+
+                        <p>Product Price: ${{ product.Product_Price }}</p>
+
+                        <p>Commission Fee: ${{ product.Commission_Fee }}</p>
+
+                        <p>Total Price: ${{ product.Total_Price }}</p>
+
+                        <p>Global Rating: {{ product.Rating }}</p>
+
+                        <p>Retailer: {{ product.Retailer_Name }}</p>
+
+                        <p>Retailer Email: {{ product.Retailer_Email }}</p>
+
+                        <p>Picture: {{ product.Product_picture_name }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No products found. Try another product name.</p>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
